@@ -18,6 +18,10 @@ python3 -m http.server 8000 --bind 0.0.0.0
 
 Keep that terminal open while testing. No build step or added dependencies are needed. Find the Pi's current local network address with `hostname -I`, then open `http://<pi-address>:8000/` on an iPad or phone connected to the same network. Replace `8000` in both the command and URL if using another port. `localhost` on the iPad refers to the iPad, not the Pi.
 
+## Input layer
+
+`input.js` turns touch and primary mouse presses on the game canvas into canvas-relative aim and fire actions, and exposes the pause action used by the UI. It ignores duplicate or secondary presses and clears held input when focus is lost. `game.js` decides when actions are allowed and keeps hit detection, damage, camera movement, and results.
+
 ## Branch and release workflow
 
 `main` is the published GitHub Pages version. `develop` is the working version for issues.
